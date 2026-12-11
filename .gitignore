@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+.venv/
+node_modules/
+/catalog/
+/dist/
+/runtime-assets/
+/speech-assets/*
+!/speech-assets/NOTICE.md
+/vendor/
+/worktime/models/
+*.log
+*.sqlite
+*.sqlite3

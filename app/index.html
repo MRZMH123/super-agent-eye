@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="description" content="Super Agent Eye 的工作总结、题目解答、实物百科与步行导航工作台。">
+  <title>工作总结 · Super Agent Eye</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳到场景内容</a>
+  <aside class="sidebar">
+    <div class="brand"><span class="eye-mark" aria-hidden="true"><i></i></span><span>Super Agent Eye</span></div>
+    <nav aria-label="应用场景">
+      <div class="nav-group"><p>工作协助</p>
+        <a href="#work" data-view="work">工作总结</a>
+        <a href="#solve" data-view="solve">题目解答</a>
+      </div>
+      <div class="nav-group"><p>生活</p>
+        <a href="#encyclopedia" data-view="encyclopedia">万物百科</a>
+        <a href="#navigation" data-view="navigation">导航</a>
+      </div>
+    </nav>
+    <a class="demo-link" href="/demo/">手势底座调试台 <span aria-hidden="true">↗</span></a>
+  </aside>
+  <main id="main" tabindex="-1">
+    <header class="view-header">
+      <div><p id="domain" class="eyebrow">工作协助</p><h1 id="view-title">工作总结</h1>
+        <p id="edition" hidden><span id="edition-name"></span> · <a id="edition-link" href="?edition=mobile#encyclopedia">切换到手机版</a></p>
+      </div>
+      <time id="calendar"></time>
+    </header>
+    <p id="service-notice" class="notice" role="alert" hidden></p>
+
+    <section id="work-panel" aria-label="工作总结" aria-busy="true">
+      <div class="summary">
+        <div class="summary-top"><h2>今日有效工作</h2><span class="status" id="work-state" hidden></span></div>
+        <div class="clock" id="day-total" aria-label="今日有效工作时长">—</div>
+        <div class="timeline" id="timeline" role="img" aria-label="今日工作区间"></div>
+        <div class="axis" aria-hidden="true"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+        <div class="summary-actions">
+          <button class="primary" id="monitor-action" disabled>开始监测</button>
+          <span id="session-label"></span>
+        </div>
+      </div>
+      <p class="notice" id="work-error" role="status" hidden></p>
+      <dialog id="activity-permission" aria-labelledby="permission-title" aria-describedby="permission-scope permission-duration">
+        <form method="dialog">
+          <h2 id="permission-title">允许本次监测记录桌面活动吗？</h2>
+          <p id="permission-scope">摄像头在本机检测头部和眼睛，用于判断有效工作时长。允许记录桌面活动后，本机服务还会读取前台应用、可识别的文件名和网站域名，统计访问次数和停留时间。活动记录仅保存在这台电脑上。</p>
+          <p id="permission-duration">切换窗口或关闭网页后仍会记录。点击「停止监测」即可结束本次授权。</p>
+          <div class="permission-actions">
+            <button type="button" class="primary" id="activity-allow">允许并开始</button>
+            <button type="button" id="activity-decline">仅用摄像头计时</button>
+            <button value="cancel" autofocus>取消</button>
+          </div>
+        </form>
+      </dialog>
+      <section class="activity" aria-labelledby="activity-title">
+        <div class="rule-title"><h2 id="activity-title">今日桌面活动</h2><span class="status" id="activity-state" hidden></span></div>
+        <p id="activity-current" hidden></p>
+        <p id="activity-error" class="notice" role="status" hidden></p>
+        <div class="mode-group activity-views" role="group" aria-label="统计对象">
+          <button type="button" data-activity-view="items" aria-pressed="true">文件与网站</button>
+          <button type="button" data-activity-view="apps" aria-pressed="false">应用</button>
+        </div>
+        <div id="activity-leaders" class="activity-leaders" hidden>
+          <div><span>停留最久</span><strong id="activity-longest"></strong><small id="activity-longest-duration"></small></div>
+          <div><span>访问最多</span><strong id="activity-frequent"></strong><small id="activity-frequent-visits"></small></div>
+        </div>
+        <table id="activity-table" aria-label="今日前台活动排行" hidden>
+          <thead><tr><th scope="col" id="activity-name-heading">文件或网站</th>
+            <th scope="col"><button type="button" data-activity-sort="visits" aria-label="按访问次数排序">访问次数</button></th>
+            <th scope="col" aria-sort="descending"><button type="button" data-activity-sort="seconds" aria-label="按停留时长排序">停留时长</button></th></tr></thead>
+          <tbody id="activity-rows"></tbody>
+        </table>
+        <p class="activity-empty" id="activity-empty" hidden></p>
+        <button type="button" id="activity-more" aria-expanded="false" aria-controls="activity-rows" hidden>查看全部</button>
+        <p class="hint" id="activity-rule" hidden>每次切入前台计为一次访问。按停留时间从长到短比较，首次遇到某项达到下一项的 2 倍且至少停留 1 分钟时，该项及排在它前面的项目会标为重要。</p>
+      </section>
+      <div class="metrics">
+        <article><h2>本次有效工作</h2><strong id="session-total">—</strong><p id="qualifying"></p></article>
+        <article><h2 id="head-ratio-label">最近采样头框占比</h2><strong id="head-ratio">—</strong><p id="camera-state"></p>
+          <button type="button" id="head-preview" aria-expanded="false" aria-controls="head-stage">查看头框</button>
+        </article>
+        <article><h2>休息提醒</h2><strong id="reminder-count">—</strong><p id="reminder-state"></p></article>
+        <p id="head-assessment" hidden></p>
+      </div>
+      <div id="head-stage" hidden>
+        <p id="head-hint" class="hint" role="status"></p>
+        <canvas id="head-photo" width="640" height="360" aria-label="本机相机预览及当前帧检测到的头框" hidden></canvas>
+      </div>
+      <section class="history">
+        <div class="rule-title"><h2>最近工作区间</h2><span id="interval-day"></span></div>
+        <ol id="interval-list"></ol>
+      </section>
+    </section>
+
+    <section id="ask" aria-label="视觉与文字问答" hidden>
+      <div class="question-layout">
+        <div class="editor">
+          <div id="modes" class="mode-group" role="group" aria-label="题目来源">
+            <button type="button" data-mode="text" aria-pressed="true">输入文字</button>
+            <button type="button" data-mode="camera" aria-pressed="false">拍摄纸面</button>
+            <button type="button" data-mode="screen" aria-pressed="false">截取屏幕</button>
+          </div>
+          <section class="capture" id="capture" hidden>
+            <div class="rule-title"><h2 id="capture-title">取景</h2><span id="capture-state">尚未拍摄</span></div>
+            <div class="capture-stage" id="stage">
+              <p id="stage-empty">打开相机后，此处显示本机摄像头画面。</p>
+              <div class="canvas-wrap" id="canvas-wrap" hidden>
+                <canvas id="photo" width="640" height="360" aria-label="原始取景画面"></canvas>
+                <canvas id="hand-overlay" width="1" height="1" aria-hidden="true" hidden></canvas>
+                <div id="roi" hidden></div>
+              </div>
+            </div>
+            <div class="toolbar">
+              <button type="button" id="camera-open">打开摄像头</button>
+              <button type="button" id="snap" hidden>拍下这一帧</button>
+              <button type="button" id="discard" hidden>清除画面</button>
+              <button type="button" id="full-frame" hidden>使用整张图</button>
+              <button type="button" id="regions" hidden>识别题号（发送整图）</button>
+            </div>
+            <div id="target-list" class="toolbar" role="group" aria-label="从识别结果选择目标" hidden></div>
+            <p class="hint" id="capture-hint"></p>
+            <p role="status" class="notice" id="capture-error" hidden></p>
+          </section>
+          <div class="question-input">
+            <label for="question" id="question-label">题目与问题</label>
+            <textarea id="question" rows="5" maxlength="8000" placeholder="输入题目，或描述你想了解的解题步骤…"></textarea>
+            <div class="voice-row">
+              <button type="button" id="voice" aria-describedby="voice-hint">开始录音</button>
+              <span id="voice-meter" hidden><meter id="voice-level" min="0" max="1" value="0" aria-label="麦克风输入音量"></meter> <span id="voice-seconds">0 秒</span></span>
+              <span class="hint" id="voice-hint" role="status"></span>
+            </div>
+          </div>
+          <div class="answer-actions">
+            <div><label for="model" id="model-label">回答模型</label><select id="model"><option value="flash">Flash</option><option value="pro">Pro</option></select></div>
+            <button type="button" class="primary" id="submit-question">提交题目</button>
+          </div>
+          <p class="hint" id="send-hint"></p>
+          <p class="notice" role="status" id="ask-error" hidden></p>
+          <details class="settings" id="settings"><summary>模型连接 <span id="key-status"></span></summary>
+            <form id="key-form"><label for="api-key">API Key</label>
+              <input type="password" id="api-key" spellcheck="false" autocomplete="off" required>
+              <button type="submit">保存到本次服务</button>
+            </form>
+            <p class="hint" id="key-hint" role="status">密钥仅在本机服务运行期间使用。</p>
+          </details>
+        </div>
+        <div class="answer-panel">
+          <div class="rule-title"><h2 id="answer-title">解答</h2><span id="answer-model"></span></div>
+          <div id="answer" class="answer-body" aria-live="polite">提交题目后，解答会显示在这里。</div>
+          <section id="fallback" hidden aria-label="库外识别">
+            <button type="button" id="review-crop">预览待发送的选区</button>
+            <div id="review" hidden>
+              <p class="hint">已遮盖检测到的人脸。请核对预览，拖动涂黑遗漏的人脸、姓名、地址等信息。</p>
+              <canvas id="review-image" width="1" height="1" aria-label="可拖动添加遮盖的发送预览"></canvas>
+              <button type="button" id="undo-mask" disabled>撤销上一个遮盖</button>
+              <p class="hint" id="review-question"></p>
+              <label><input type="checkbox" id="image-consent"> 我已核对，同意将<span id="consent-scope">这张裁剪图</span>发送给<span id="consent-destination">在线视觉模型</span>。</label>
+              <button type="button" id="send-crop" disabled>发送预览图并识别</button>
+            </div>
+          </section>
+          <section id="followup" hidden aria-label="实物文字问答">
+            <p class="hint">提问时将上方识别结果与您输入的问题发送给选定的 DeepSeek 模型。</p>
+            <button type="button" id="ask-object">发送文字提问</button>
+            <div class="answer-body" id="object-answer" aria-live="polite"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section id="navigation-panel" aria-label="步行导航" hidden>
+      <div class="question-layout">
+        <div>
+          <div class="rule-title"><h2>规划步行路线</h2><span>高德地图</span></div>
+          <p class="hint nav-privacy">点击定位会将本次坐标发给高德转换。搜索和规划时会发送相应地点，实景画面与语音在本机处理。</p>
+          <form class="nav-place-form" id="nav-origin-form">
+            <label for="nav-origin">从哪里出发？</label>
+            <div class="nav-field"><input id="nav-origin" maxlength="80" placeholder="输入城市和起点名称" autocomplete="off">
+              <button type="submit">搜索起点</button><button type="button" id="nav-locate">使用我的位置</button></div>
+            <p class="hint" id="nav-origin-status" role="status"></p>
+          </form>
+          <div class="nav-results" id="nav-origin-results" role="group" aria-label="选择起点" hidden></div>
+          <form class="nav-place-form" id="nav-destination-form">
+            <label for="nav-destination">想去哪里？</label>
+            <div class="nav-field"><input id="nav-destination" maxlength="80" placeholder="输入地点或设施，如地铁站" autocomplete="off">
+              <button type="submit">搜索终点</button></div>
+            <div class="toolbar">
+              <button type="button" id="nav-nearby" disabled>查起点附近</button>
+              <button type="button" id="nav-voice" aria-describedby="nav-voice-hint">说出目的地</button>
+            </div>
+            <p class="hint" id="nav-voice-hint" role="status"></p>
+            <p class="hint" id="nav-destination-status" role="status"></p>
+          </form>
+          <div class="nav-results" id="nav-destination-results" role="group" aria-label="选择终点" hidden></div>
+          <div class="toolbar"><button type="button" id="nav-camera" aria-controls="nav-scene" aria-expanded="false">打开实景指向</button></div>
+          <section id="nav-scene" aria-label="实景选择附近地点" hidden>
+            <label for="nav-heading">镜头朝向</label>
+            <select id="nav-heading">
+              <option value="">选择镜头所朝方向</option>
+              <option value="0">北</option><option value="45">东北</option><option value="90">东</option><option value="135">东南</option>
+              <option value="180">南</option><option value="225">西南</option><option value="270">西</option><option value="315">西北</option>
+            </select>
+            <p class="hint">请在实际起点水平持稳镜头。地点标签按起点与镜头朝向估算方位，转动镜头后请更新朝向。</p>
+            <div id="nav-stage">
+              <canvas id="nav-photo" width="640" height="360" aria-label="本机摄像头实景"></canvas>
+              <canvas id="nav-hand" width="1" height="1" aria-hidden="true" hidden></canvas>
+              <div id="nav-labels" role="group" aria-label="镜头方向的附近地点"></div>
+            </div>
+            <p id="nav-scene-hint" class="hint" role="status"></p>
+          </section>
+          <p class="notice" role="status" id="nav-error" hidden></p>
+        </div>
+        <section class="answer-panel" id="nav-route-panel" aria-label="步行指引">
+          <div class="rule-title"><h2>步行指引</h2></div>
+          <p id="nav-itinerary">选定起点与终点后，可查看步行路线。</p>
+          <button type="button" class="primary" id="nav-plan" disabled>规划步行路线</button>
+          <p id="nav-route-status" role="status"></p>
+          <a id="nav-map-link" target="_blank" rel="noopener noreferrer" hidden>在高德地图中打开 ↗</a>
+          <ol id="nav-steps" aria-label="逐段步行指引" hidden></ol>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="./main.mjs"></script>
+  <script type="module" src="./service-link.mjs"></script>
+</body>
+</html>

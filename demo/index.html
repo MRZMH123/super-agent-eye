@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f4">
+  <title>手势识别工作台 · Super Agent Eye</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <div class="product"><span class="mark" aria-hidden="true"></span>Super Agent Eye</div>
+      <a href="/app/" id="return-app" hidden>返回应用工作台</a>
+      <span class="layer">L0 / 能力底座</span>
+    </header>
+    <div class="title-row">
+      <div>
+        <h1>手势识别工作台</h1>
+        <p class="intro">伸出食指，指向画面中的 A 或 B 区，查看目标匹配结果。</p>
+      </div>
+      <button id="camera-toggle" type="button" disabled>启动摄像头</button>
+    </div>
+    <p id="notice" role="alert" hidden></p>
+    <div class="workspace">
+      <section aria-labelledby="camera-heading">
+        <div class="section-head">
+          <h2 id="camera-heading">摄像头画面</h2>
+          <span class="status" id="camera-state" role="status">未启动</span>
+        </div>
+        <div class="stage" id="stage">
+          <video id="video" autoplay muted playsinline aria-label="摄像头镜像画面"></video>
+          <canvas id="shared-camera" hidden aria-label="本机共享摄像头镜像画面"></canvas>
+          <canvas id="overlay" aria-hidden="true"></canvas>
+          <div class="standby" id="standby">
+            <span class="viewfinder" aria-hidden="true"><i></i></span>
+            <strong id="stage-title">摄像头已关闭</strong>
+            <span id="stage-help">启动后可查看手部关键点和食指方向。</span>
+          </div>
+        </div>
+        <div class="view-meta"><span>镜像预览</span><span id="resolution" class="mono">—</span></div>
+      </section>
+      <section class="results" aria-labelledby="results-heading">
+        <div class="section-head"><h2 id="results-heading">识别结果</h2></div>
+        <div class="selection">
+          <span class="field">指向目标</span>
+          <strong id="selection">待采集</strong>
+          <span id="selection-note">摄像头启动后开始匹配。</span>
+        </div>
+        <dl>
+          <div><dt>检测到的手</dt><dd id="hand-count" class="mono">—</dd></div>
+          <div><dt>左手</dt><dd id="left-hand">—</dd></div>
+          <div><dt>右手</dt><dd id="right-hand">—</dd></div>
+          <div><dt>食指指尖 <span class="axis">X / Y</span></dt><dd id="coordinates" class="mono">—</dd></div>
+          <div><dt>本机数据接口</dt><dd id="bridge">待采集</dd></div>
+        </dl>
+        <p class="coordinate-note">坐标以摄像头原图左上角为原点，横纵范围均为 0–1。</p>
+      </section>
+    </div>
+    <noscript>请启用 JavaScript 后打开工作台。</noscript>
+  </main>
+  <script type="module" src="./app.mjs"></script>
+  <script>
+    if (location.protocol === 'file:') {
+      const notice = document.getElementById('notice');
+      notice.hidden = false;
+      notice.textContent = '请从发布包启动本机服务，然后使用启动器打开的浏览器地址。';
+    }
+  </script>
+</body>
+</html>

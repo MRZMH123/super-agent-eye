@@ -1,0 +1,59 @@
+{
+  "model": {
+    "name": "vosk-model-small-cn-0.22.zip",
+    "url": "https://alphacephei.com/vosk/models/vosk-model-small-cn-0.22.zip",
+    "sha256": "3af8b0e7e0f835ae9d414ce5df580237a3cfb08d586c9fbbb0f7ff29ad5b14ba"
+  },
+  "wheel": {
+    "name": "vosk-0.3.45-py3-none-win_amd64.whl",
+    "url": "https://files.pythonhosted.org/packages/c0/4c/deb0861f7da9696f8a255f1731bb73e9412cca29c4b3888a3fcb2a930a59/vosk-0.3.45-py3-none-win_amd64.whl",
+    "sha256": "6994ddc68556c7e5730c3b6f6bad13320e3519b13ce3ed2aa25a86724e7c10ac"
+  },
+  "licenses": [
+    {
+      "name": "Vosk-Apache-2.0.txt",
+      "url": "https://raw.githubusercontent.com/alphacep/vosk-api/cf2560c9f8a49d3d366b433fdabd78c518231bec/COPYING",
+      "sha256": "bb618af833c817ab01c1564bd3ec75ba4b4f9cf30910a4a2168e30a674ee8cc6"
+    },
+    {
+      "name": "Kaldi.txt",
+      "url": "https://raw.githubusercontent.com/alphacep/kaldi/b692077807b4832cb4e1a8dd0889ed5f0a71b5b8/COPYING",
+      "sha256": "3fd3dd523b1717f1fb2ae40896df943d767fa5e664e46156c2dba7094f0d7172"
+    },
+    {
+      "name": "OpenFst.txt",
+      "url": "https://raw.githubusercontent.com/alphacep/openfst/7dfd808194105162f20084bb4d8e4ee4b65266d5/COPYING",
+      "sha256": "dd0c6c9378a98b6a0e96b559b285c8506434fe2691eeeef151e8a8c1c492778e"
+    },
+    {
+      "name": "OpenBLAS.txt",
+      "url": "https://raw.githubusercontent.com/xianyi/OpenBLAS/v0.3.20/LICENSE",
+      "sha256": "190b5a9c8d9723fe958ad33916bd7346d96fab3c5ea90832bb02d854f620fcff"
+    },
+    {
+      "name": "CLAPACK.txt",
+      "url": "https://raw.githubusercontent.com/alphacep/clapack/67d9d1aa7261a1a8b457af3f38ea974946935b02/COPYING",
+      "sha256": "23014869214a231525b38c39fdb5f82364fa24154ac80fdcab2a79671460fd09"
+    },
+    {
+      "name": "libf2c.txt",
+      "url": "https://raw.githubusercontent.com/alphacep/clapack/67d9d1aa7261a1a8b457af3f38ea974946935b02/F2CLIBS/libf2c/Notice",
+      "sha256": "44561c447e91203ddc747beeca5cc2794d95ee982c17c578670e4f0408bc3904"
+    },
+    {
+      "name": "GCC-GPL-3.0.txt",
+      "url": "https://raw.githubusercontent.com/gcc-mirror/gcc/releases/gcc-10.2.0/COPYING3",
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    {
+      "name": "GCC-Runtime-Exception.txt",
+      "url": "https://raw.githubusercontent.com/gcc-mirror/gcc/releases/gcc-10.2.0/COPYING.RUNTIME",
+      "sha256": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74"
+    },
+    {
+      "name": "Winpthreads.txt",
+      "url": "https://raw.githubusercontent.com/mingw-w64/mingw-w64/v8.0.0/mingw-w64-libraries/winpthreads/COPYING",
+      "sha256": "63263614cdd29f2f93cba85e992f041b31f9fc7b4033692f31269489a8a1b177"
+    }
+  ]
+}
