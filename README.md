@@ -1,6 +1,8 @@
-# Super Agent Eye
+# Super Agent Eye · 手势识别与指向交互
 
-Super Agent Eye 是一个 Windows 视觉交互工作台。用户可以指向纸面上的题目、桌上的实物或镜头中的地点，再用文字或普通话说明想问什么。桌面应用还提供工作计时。项目把手势识别做成独立 SDK，其他网页可以复用同一套指向逻辑。
+这个 Windows 视觉工作台用摄像头做手势识别。用户可以用食指指向纸面上的题目、桌上的实物或镜头中的地点，再用文字或普通话提问。工作台还提供工作计时。网页开发者可以单独使用手势 SDK，根据手部关键点判断用户指向了哪个目标。
+
+Super Agent Eye uses hand gesture recognition to select a target by pointing. Its browser SDK turns MediaPipe hand landmarks into a pointing direction and matches it against target regions.
 
 ## 架构与设计
 
